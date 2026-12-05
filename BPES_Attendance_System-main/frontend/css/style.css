@@ -1,0 +1,1657 @@
+/* ============================================================
+   BPES Portal - Exact Figma Green Redesign Styling
+   Batasan Paaralang Elementarya ng San
+   ============================================================ */
+
+:root {
+  /* Figma Exact Color Tokens */
+  --color-primary: #14532D;
+  --color-forest-green: #0E4A29;
+  --color-primary-hover: #0c3e21;
+  --color-primary-light: #E8F5EC;
+  --color-primary-soft: #F4FAF6;
+  --color-primary-border: #DCE7E0;
+
+  --color-muted-green: #6B8A7A;
+  --color-subtle-green: #4A6B5A;
+  --color-dark-green: #466452;
+
+  --color-bg-page: #F4FAF6;
+  --color-bg-card: #FFFFFF;
+  --color-bg-light: #E8F5EC;
+  --color-bg-soft: #E4F2E8;
+
+  --color-text-main: #1C1C1C;
+  --color-text-secondary: #557062;
+  --color-text-muted: #5A7263;
+
+  --color-border: #DCE7E0;
+  --color-border-input: #DCE7E0;
+  --color-border-hover: #A7C5B4;
+
+  --color-amber: #B45309;
+  --color-amber-bg: #FFF1D6;
+  --color-amber-border: #FCD34D;
+
+  --color-red: #C2410C;
+  --color-red-bg: #FDECEC;
+  --color-red-border: #FCA5A5;
+
+  --color-absent: #953A35;
+  --color-absent-bg: #FBE9E7;
+
+  /* Typography */
+  --font-brand: 'Italiana', serif;
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Geometry & Elevation */
+  --radius-card: 24px;
+  --radius-input: 12px;
+  --radius-pill: 9999px;
+  --radius-sm: 8px;
+
+  --shadow-card: 0px 12px 32px -12px rgba(20, 83, 45, 0.08);
+  --shadow-md: 0px 16px 36px -10px rgba(20, 83, 45, 0.12);
+  --shadow-sm: 0px 4px 12px rgba(20, 83, 45, 0.05);
+
+  --transition-smooth: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+a:hover {
+  color: var(--color-forest-green);
+}
+
+/* ============================================================
+   SPLIT-SCREEN AUTH & WELCOME (Figma Desktop 1440x800)
+   ============================================================ */
+.figma-split-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-bg-page);
+}
+
+.figma-campus-panel {
+  width: 710px;
+  flex-shrink: 0;
+  position: relative;
+  background-color: var(--color-forest-green);
+  background-image: linear-gradient(rgba(20, 83, 45, 0.72), rgba(14, 74, 41, 0.82)), url('../assets/images/campus.png');
+  background-size: cover;
+  background-position: center;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+
+.figma-campus-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.figma-brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 20px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.figma-brand-text {
+  font-family: var(--font-brand);
+  font-size: 24px;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+
+.figma-campus-copy h2 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.figma-campus-copy p {
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 540px;
+}
+
+.figma-form-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  position: relative;
+}
+
+.figma-auth-topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.figma-auth-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  transition: var(--transition-smooth);
+}
+
+.figma-auth-back-btn:hover {
+  background: var(--color-primary-light);
+}
+
+.figma-card-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.figma-auth-card {
+  width: 420px;
+  max-width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 32px;
+}
+
+.figma-auth-card-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.figma-auth-card-subtitle {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+}
+
+/* Scrolling table wrapper: header stays visible */
+.table-scroll { max-height: 60vh; overflow: auto; }
+.table-scroll thead th { position: sticky; top: 0; z-index: 1; background: #fff; }
+
+/* ============================================================
+   DESKTOP TOP NAVBAR (72px, Figma Green)
+   ============================================================ */
+.bpes-navbar {
+  height: 72px;
+  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bpes-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bpes-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.bpes-brand-title {
+  font-family: var(--font-brand);
+  font-size: 20px;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.bpes-avatar {
+  overflow: hidden;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bpes-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bpes-avatar-lg { width: 72px; height: 72px; font-size: 28px; background: var(--color-primary); color: #fff; flex: none; }
+.bpes-pick { min-height: 44px; cursor: pointer; }
+.bpes-pick.disabled { opacity: .6; pointer-events: none; }
+#settings-avatar-file:focus-visible + .bpes-pick { outline: 3px solid rgba(20, 83, 45, 0.45); outline-offset: 2px; }
+#student-avatar-big { overflow: hidden; }
+
+/* ============================================================
+   DESKTOP 2-COLUMN LAYOUT (Sidebar + Main)
+   ============================================================ */
+.bpes-desktop-layout {
+  display: flex;
+  min-height: calc(100vh - 72px);
+}
+
+.bpes-sidebar {
+  width: 260px;
+  background: #FFFFFF;
+  border-right: 1px solid var(--color-border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 72px;
+  height: calc(100vh - 72px);
+  overflow: hidden; /* only .bpes-sidebar-nav scrolls; profile card and Logout stay pinned */
+}
+
+.bpes-sidebar > * { flex-shrink: 0; }
+
+.bpes-sidebar-subtitle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.bpes-sidebar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.bpes-sidebar-desc {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.bpes-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.bpes-sidebar .bpes-sidebar-nav { flex-shrink: 1; }
+
+.bpes-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-subtle-green);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.bpes-sidebar-item i {
+  font-size: 15px;
+  width: 20px;
+  text-align: center;
+  color: var(--color-muted-green);
+}
+
+.bpes-sidebar-item.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.bpes-sidebar-item.active i {
+  color: var(--color-primary);
+}
+
+.bpes-sidebar-item:hover:not(.active) {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.bpes-main-content {
+  flex: 1;
+  padding: 28px 36px;
+  background-color: var(--color-bg-page);
+  overflow-y: auto;
+}
+
+/* ============================================================
+   SUMMARIES ROW / STAT GRID (3-4 KPI Cards)
+   ============================================================ */
+.bpes-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.bpes-stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.bpes-stat-card > div:not(.bpes-stat-icon) {
+  min-width: 0;
+}
+
+/* Grids with an even number of cards: 4 across on wide screens, 2 below, never an orphan row */
+.bpes-stat-grid--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1180px) {
+  .bpes-stat-grid--even { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.bpes-stat-card:hover {
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-border-hover);
+}
+
+.bpes-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.bpes-stat-icon.warning {
+  background: var(--color-amber-bg);
+  color: var(--color-amber);
+}
+
+.bpes-stat-icon.danger {
+  background: var(--color-absent-bg);
+  color: var(--color-absent);
+}
+
+.bpes-stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+  margin-bottom: 2px;
+}
+
+.bpes-stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.1;
+}
+
+.bpes-stat-value.text-warning {
+  color: var(--color-amber) !important;
+}
+
+.bpes-stat-value.text-danger {
+  color: var(--color-absent) !important;
+}
+
+.bpes-stat-value.text-success {
+  color: var(--color-primary) !important;
+}
+
+.bpes-stat-sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================================
+   CARDS, TABLES, FORMS
+   ============================================================ */
+.bpes-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+.bpes-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bpes-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.bpes-card-subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+/* Buttons */
+.bpes-btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF !important;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 11px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.bpes-btn-primary:hover {
+  background-color: var(--color-forest-green);
+  box-shadow: 0 4px 12px rgba(20, 83, 45, 0.2);
+}
+
+.bpes-btn-outline {
+  background-color: transparent;
+  color: var(--color-primary) !important;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  padding: 9px 20px;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.bpes-btn-outline:hover {
+  background-color: var(--color-primary-light);
+}
+
+.bpes-btn-sm {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.bpes-btn-danger-outline {
+  background-color: transparent;
+  color: #DC2626 !important;
+  border: 1.5px solid rgba(220, 38, 38, 0.4);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.bpes-btn-danger-outline:hover {
+  background-color: #FEF2F2;
+  border-color: #DC2626;
+  color: #B91C1C !important;
+}
+
+/* Inputs */
+.bpes-form-group {
+  margin-bottom: 16px;
+}
+
+.bpes-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.bpes-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bpes-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-muted-green);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.bpes-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--color-text-main);
+  background: #FFFFFF;
+  transition: var(--transition-smooth);
+}
+
+.bpes-input.with-icon {
+  padding-left: 42px;
+}
+
+.bpes-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.1);
+}
+
+.bpes-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.bpes-select {
+  width: 100%;
+  height: 48px;
+  text-overflow: ellipsis;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--color-text-main);
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+/* Tables */
+.bpes-table-wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+.bpes-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.bpes-table th {
+  background-color: var(--color-bg-soft);
+  padding: 10px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.bpes-table td {
+  padding: 10px 10px;
+  font-size: 14px;
+  color: var(--color-text-main);
+  border-bottom: 1px solid #EDF4F0;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere; /* a long email may break, instead of pushing Actions off-screen */
+}
+
+/* Second line under a cell value (LRN, section · room, "Filed by"); .bpes-cell-muted is the colour alone */
+.bpes-cell-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.bpes-cell-muted { color: var(--color-text-muted); }
+
+/* Approve / Decline in the leave review row: 44px touch target */
+.bpes-review-btn {
+  font-size: 13px;
+  min-width: 44px;
+  min-height: 44px;
+}
+/* .bpes-btn-outline forces its own colour with !important, so Decline needs a matching rule */
+.bpes-review-btn.text-danger {
+  color: var(--color-red) !important;
+  border-color: var(--color-red) !important;
+}
+.bpes-review-btn.text-danger:hover {
+  background-color: var(--color-red-bg);
+}
+
+.bpes-table td .badge,
+.bpes-table td .bpes-badge,
+.bpes-table td button,
+.bpes-table td .bpes-btn-outline,
+.bpes-table td .bpes-btn-danger-outline,
+.bpes-table td .text-nowrap {
+  white-space: nowrap;
+}
+
+/* The Actions column stays pinned at the right edge, so Edit / Delete never scroll out of reach */
+.bpes-table-actions th:last-child,
+.bpes-table-actions td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  box-shadow: -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+}
+.bpes-table-actions th:last-child { z-index: 2; }
+/* th keeps the same background as the other headers (soft green, or white inside .table-scroll) */
+.bpes-table-actions td:last-child { background: #FFFFFF; }
+.bpes-table-actions tr:hover td:last-child { background-color: #F8FCF9; }
+
+/* Several buttons in one Actions cell: side by side on very wide screens, stacked below that so the table fits */
+.bpes-table td:last-child > button {
+  margin: 2px 4px 2px 0;
+}
+@media (max-width: 1439px) {
+  .bpes-table-actions td:last-child > button {
+    display: flex;
+    margin: 3px 0;
+  }
+}
+
+.bpes-table tr:last-child td {
+  border-bottom: none;
+}
+
+.bpes-table tr:hover td {
+  background-color: #F8FCF9;
+}
+
+.bpes-cell-lrn,
+.bpes-table code,
+.bpes-req-id {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--color-primary) !important;
+  background: transparent;
+  padding: 0;
+}
+
+/* Badges */
+.bpes-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bpes-badge-present,
+.bpes-badge-approved {
+  background-color: #E8F5EC;
+  color: #14532D;
+}
+
+.bpes-badge-late, .bpes-badge-pending {
+  background-color: var(--color-amber-bg);
+  color: var(--color-amber);
+}
+
+.bpes-badge-absent, .bpes-badge-declined {
+  background-color: var(--color-absent-bg);
+  color: var(--color-absent);
+}
+
+.bpes-badge-warning, .bpes-badge-unassigned {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.bpes-badge-cancelled {
+  background-color: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.bpes-badge-excused {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+/* ============================================================
+   MOBILE HEADER & DRAWER (Figma 390px)
+   ============================================================ */
+.bpes-mobile-header {
+  height: 72px;
+  background-color: var(--color-forest-green);
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.bpes-hamburger-btn {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.bpes-mobile-context {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+}
+
+.bpes-mobile-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.bpes-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.bpes-drawer-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bpes-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  background: #FFFFFF;
+  z-index: 1050;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s, box-shadow 0.3s;
+}
+
+.bpes-drawer.active {
+  visibility: visible;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s, box-shadow 0.3s;
+  transform: translateX(0);
+}
+
+.bpes-drawer-header {
+  position: relative;
+  flex-shrink: 0;
+  padding: 24px 68px 24px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bpes-drawer-close {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: var(--radius-pill);
+  font-size: 18px; color: var(--color-subtle-green); cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.bpes-drawer-close:hover { background: var(--color-primary-soft); color: var(--color-primary); }
+.bpes-drawer-close:focus-visible { outline: 3px solid rgba(20, 83, 45, 0.45); outline-offset: 2px; }
+
+.bpes-drawer-context {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.bpes-drawer-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.bpes-drawer-nav {
+  padding: 16px 12px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bpes-drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-dark-green);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.bpes-drawer-item.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.bpes-drawer-footer {
+  flex-shrink: 0;
+  padding: 16px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Responsive Queries */
+@media (max-width: 991px) {
+  .bpes-navbar {
+    display: none;
+  }
+  .bpes-mobile-header {
+    display: flex;
+    padding: 0 16px;
+    width: 100%;
+    max-width: 100vw;
+  }
+  .bpes-desktop-layout {
+    flex-direction: column;
+  }
+  .bpes-sidebar {
+    display: none;
+  }
+  .bpes-main-content {
+    padding: 16px 12px;
+    overflow-x: hidden;
+    min-width: 0;
+  }
+  
+  /* Mobile Auth Screens (Welcome, Login, Register per Figma Mobile) */
+  .figma-split-container {
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .figma-campus-panel {
+    display: none !important;
+  }
+  .figma-form-panel {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--color-bg-page);
+    background-image: linear-gradient(rgba(244, 250, 246, 0.94), rgba(244, 250, 246, 0.96));
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .figma-auth-topbar {
+    padding: 0 16px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+  }
+  .figma-card-wrapper {
+    padding: 20px 14px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .figma-auth-card {
+    width: 100%;
+    max-width: 360px;
+    padding: 24px 18px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    margin: 0 auto;
+  }
+  .figma-auth-card-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .figma-auth-card-subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bpes-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .bpes-stat-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 12px !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  .bpes-stat-icon {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 16px !important;
+  }
+  .bpes-stat-value {
+    font-size: 20px !important;
+  }
+  .bpes-stat-label {
+    font-size: 12px !important;
+  }
+  .bpes-stat-sub {
+    font-size: 11px !important;
+    line-height: 1.35;
+  }
+}
+
+/* Tablets keep a scrolling table; phones show each row as a card with its column names */
+@media (min-width: 576px) and (max-width: 768px) {
+  .bpes-table {
+    min-width: 520px;
+  }
+}
+
+@media (max-width: 575px) {
+  .bpes-table-wrapper {
+    border: none;
+    background: transparent;
+    overflow-x: visible;
+  }
+  .bpes-table,
+  .bpes-table tbody,
+  .bpes-table tr {
+    display: block;
+    width: 100%;
+  }
+  .bpes-table thead {
+    display: none;
+  }
+  .bpes-table tr {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 6px 14px;
+    margin-bottom: 10px;
+  }
+  .bpes-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid #EDF4F0;
+    text-align: right;
+  }
+  .bpes-table td:last-child {
+    border-bottom: none;
+  }
+  .bpes-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    text-align: left;
+  }
+  .bpes-table td[colspan] {
+    display: block;
+    text-align: center;
+  }
+  .bpes-table td[colspan]::before {
+    content: none;
+  }
+  .bpes-table tr:hover td {
+    background-color: transparent;
+  }
+  /* a pinned Actions column is only for wide screens */
+  .bpes-table-actions th:last-child,
+  .bpes-table-actions td:last-child {
+    position: static;
+    box-shadow: none;
+    background: transparent;
+  }
+  .bpes-table td:last-child > button,
+  .bpes-table-actions td:last-child > button {
+    display: inline-flex;
+    margin: 2px 0 2px 6px;
+  }
+}
+
+@media (min-width: 992px) {
+  .bpes-mobile-header {
+    display: none;
+  }
+  .bpes-drawer,
+  .bpes-drawer-backdrop {
+    display: none !important;
+  }
+}
+
+/* Status Button Active styles */
+.override-status-btn.active {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ============================================================
+   INTERACTIVE RFID SCANNER MODAL POP-OUT
+   ============================================================ */
+.bpes-rfid-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.bpes-rfid-modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bpes-rfid-modal {
+  background: #FFFFFF;
+  border-radius: 28px;
+  width: 90%;
+  max-width: 440px;
+  padding: 38px 32px 32px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bpes-rfid-modal-backdrop.active .bpes-rfid-modal {
+  transform: scale(1) translateY(0);
+}
+
+.bpes-rfid-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: var(--color-text-secondary);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.bpes-rfid-modal-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-dark);
+}
+
+.bpes-rfid-radar-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bpes-rfid-ripple {
+  position: absolute;
+  border: 2px solid rgba(15, 76, 58, 0.35);
+  border-radius: 50%;
+  animation: rfidRipple 2.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.bpes-rfid-ripple:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.bpes-rfid-ripple:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+.bpes-rfid-radar-container.stopped .bpes-rfid-ripple {
+  display: none;
+}
+
+@keyframes rfidRipple {
+  0% {
+    width: 60px;
+    height: 60px;
+    opacity: 0.9;
+  }
+  100% {
+    width: 140px;
+    height: 140px;
+    opacity: 0;
+  }
+}
+
+.bpes-rfid-icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0F4C3A, #1B7A5D);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  z-index: 2;
+  box-shadow: 0 10px 25px rgba(15, 76, 58, 0.35);
+  transition: all 0.35s ease;
+}
+
+.bpes-rfid-icon-circle.detected {
+  background: linear-gradient(135deg, #10B981, #059669);
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+}
+
+.bpes-rfid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 76, 58, 0.08);
+  color: var(--color-primary);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.bpes-rfid-badge.detected {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.bpes-rfid-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  display: inline-block;
+  animation: rfidDotPulse 1.4s ease-in-out infinite;
+}
+
+.bpes-rfid-pulse-dot.detected {
+  background-color: #10B981;
+  animation: none;
+}
+
+@keyframes rfidDotPulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+/* ============================================================
+   PASSWORD VISIBILITY TOGGLE BUTTON
+   ============================================================ */
+.bpes-password-toggle-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+  z-index: 4;
+}
+
+.bpes-password-toggle-btn:hover {
+  color: var(--color-primary);
+}
+
+.bpes-password-toggle-btn:focus {
+  outline: none;
+  color: var(--color-primary);
+}
+
+.bpes-input.with-password-toggle {
+  padding-right: 44px;
+}
+
+/* ============================================================
+   AUTHENTICATION ERROR & FEEDBACK MODAL POPUP
+   ============================================================ */
+.bpes-auth-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.bpes-auth-modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bpes-auth-modal {
+  background: #FFFFFF;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 420px;
+  padding: 34px 28px 28px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  position: relative;
+  transform: scale(0.92) translateY(15px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bpes-auth-modal-backdrop.active .bpes-auth-modal {
+  transform: scale(1) translateY(0);
+}
+
+.bpes-auth-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.bpes-auth-modal-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-dark);
+}
+
+.bpes-auth-modal-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.bpes-auth-modal-icon.not-found {
+  background: rgba(239, 68, 68, 0.12);
+  color: #DC2626;
+  border: 2px solid rgba(239, 68, 68, 0.25);
+}
+
+.bpes-auth-modal-icon.incorrect-pw {
+  background: rgba(245, 158, 11, 0.14);
+  color: #D97706;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+}
+
+.bpes-auth-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 8px;
+  font-family: var(--font-brand), inherit;
+}
+
+.bpes-auth-modal-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0 auto 24px;
+}
+
+/* ============================================================
+   KEYBOARD FOCUS
+   ============================================================ */
+.bpes-sidebar-item:focus-visible,
+.bpes-btn-primary:focus-visible,
+.bpes-btn-outline:focus-visible,
+.bpes-btn-danger-outline:focus-visible {
+  outline: 3px solid rgba(20, 83, 45, 0.45);
+  outline-offset: 2px;
+}
+/* Inside the scrolling navs a 2px outer ring would be clipped */
+.bpes-sidebar-nav .bpes-sidebar-item:focus-visible,
+.bpes-drawer-nav .bpes-drawer-item:focus-visible {
+  outline: 3px solid rgba(20, 83, 45, 0.45);
+  outline-offset: -3px;
+}
+
+/* Signed-in user card above Logout (sidebar and phone drawer) */
+.bpes-profile-card {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px;
+  padding: 8px 12px; text-align: left; cursor: pointer;
+  background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: 12px;
+  transition: var(--transition-smooth);
+}
+.bpes-profile-card[hidden] { display: none; }
+.bpes-profile-card:hover { border-color: var(--color-border-hover); }
+.bpes-profile-card:focus-visible { outline: 3px solid rgba(20, 83, 45, 0.45); outline-offset: 2px; }
+.bpes-profile-card .bpes-avatar { flex: none; background: var(--color-primary); color: #fff; }
+.bpes-profile-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.bpes-profile-name { font-size: 14px; font-weight: 700; color: var(--color-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bpes-profile-sub { font-size: 12px; color: var(--color-subtle-green); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bpes-profile-lrn { font-size: 11px; }
+
+/* Classes tab: Students button reachable on touch screens */
+@media (pointer: coarse) { .tch-students-btn { min-height: 44px; } }
+
+/* Password field with show/hide eye (js/settings.js) */
+.bpes-pw-field { position: relative; }
+.bpes-pw-field .form-control { min-height: 44px; padding-right: 48px; }
+.bpes-pw-toggle {
+  position: absolute; top: 0; right: 0; width: 44px; height: 100%; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: var(--radius-input);
+  color: var(--color-subtle-green); cursor: pointer;
+}
+.bpes-pw-toggle:hover { color: var(--color-primary); }
+.bpes-pw-toggle:focus-visible { outline: 3px solid rgba(20, 83, 45, 0.45); outline-offset: -3px; }
+
+/* Settings page (js/settings.js): one narrow column of compact cards */
+.bpes-settings { max-width: 720px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
+.bpes-settings .bpes-set-card { padding: 20px; border-radius: 16px; }
+.bpes-set-title { font-size: 15px; font-weight: 700; color: var(--color-primary); margin: 0 0 14px; }
+.bpes-set-id { display: flex; align-items: center; gap: 14px; }
+.bpes-settings .bpes-avatar-lg { width: 64px; height: 64px; font-size: 24px; }
+.bpes-set-id-body { min-width: 0; }
+.bpes-set-name { font-size: 16px; font-weight: 700; color: var(--color-text-main); line-height: 1.25; overflow-wrap: anywhere; }
+.bpes-set-role { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 8px; }
+.bpes-set-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.bpes-settings .bpes-set-btn { padding: 0 18px; min-height: 40px; font-size: 14px; }
+.bpes-settings .bpes-pick { min-height: 40px; }
+.bpes-set-remove { background: none; border: 0; padding: 0 4px; min-height: 40px; font-size: 13px; font-weight: 600; color: var(--color-red); cursor: pointer; border-radius: 8px; }
+.bpes-set-remove:hover { text-decoration: underline; }
+.bpes-set-remove:focus-visible { outline: 3px solid rgba(20, 83, 45, 0.45); outline-offset: 2px; }
+.bpes-set-remove:disabled { opacity: .6; cursor: default; }
+.bpes-set-remove[hidden] { display: none; }
+.bpes-set-help { font-size: 12px; color: var(--color-text-muted); margin: 10px 0 0; }
+.bpes-set-hr { border: 0; border-top: 1px solid var(--color-border); opacity: 1; margin: 16px 0; }
+.bpes-settings .form-label { font-size: 13px; font-weight: 600; color: var(--color-text-main); margin-bottom: 4px; }
+.bpes-settings .form-control { min-height: 40px; font-size: 14px; padding: 8px 12px; }
+.bpes-settings .bpes-pw-field { margin-bottom: 14px !important; }
+.bpes-settings .bpes-pw-field .form-control { min-height: 40px; padding-right: 48px; }
+.bpes-settings .bpes-pw-toggle { min-height: 40px; }
+.bpes-settings .bpes-pw-field + .bpes-set-help { margin-top: -6px; }
+.bpes-set-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+.bpes-set-dl { display: grid; grid-template-columns: minmax(80px, 120px) 1fr; gap: 8px 12px; margin: 0; font-size: 14px; }
+.bpes-set-dl dt { font-weight: 500; color: var(--color-text-secondary); }
+.bpes-set-dl dd { margin: 0; color: var(--color-text-main); overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .bpes-settings .bpes-set-btn, .bpes-settings .bpes-pick, .bpes-set-remove, .bpes-settings .form-control, .bpes-settings .bpes-pw-field .form-control, .bpes-settings .bpes-pw-toggle { min-height: 44px; }
+}
+@media (max-width: 575.98px) {
+  .bpes-settings .bpes-set-card { padding: 16px; }
+  .bpes-set-foot .bpes-set-btn { width: 100%; }
+}
+
+/* ============================================================
+   DASHBOARD CHARTS (js/charts.js)
+   ============================================================ */
+.bpes-chart {
+  position: relative;
+  height: 260px;
+}
+.bpes-chart-lg { height: 320px; }
+.bpes-chart-sm { height: 200px; }
+
+.bpes-chart canvas {
+  max-width: 100%;
+}
+
+/* An empty chart is only a message, so it needs less room */
+.bpes-chart.is-empty {
+  height: 120px !important;
+}
+
+.bpes-chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  background: var(--color-primary-soft);
+  border: 1px dashed var(--color-border-hover);
+  border-radius: 12px;
+}
+.bpes-chart-empty.d-none { display: none !important; }
+
+.bpes-legend {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.bpes-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--color-text-main);
+}
+.bpes-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.bpes-legend-label { flex: 1; color: var(--color-text-secondary); font-weight: 600; }
+.bpes-legend-value { font-weight: 700; color: var(--color-primary); }
+.bpes-legend-value small { font-weight: 500; color: var(--color-text-secondary); }
+
+/* Attendance stream: the table scrolls inside the card and keeps its header in view */
+#live-taps-card .bpes-table-wrapper { max-height: 480px; overflow: auto; }
+#live-taps-card .bpes-table thead th { position: sticky; top: 0; z-index: 2; }
+
+/* Teacher dashboard: collapsible grade groups in My classes */
+.tch-grade-toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 16px; background: none; border: 0; border-radius: inherit; text-align: left; }
+.tch-grade-toggle:focus-visible { outline: 2px solid var(--bs-success, #198754); outline-offset: -2px; }
+.tch-grade-toggle .fa-chevron-down { transition: transform .2s ease; }
+.tch-grade-toggle[aria-expanded="true"] .fa-chevron-down { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .tch-grade-toggle .fa-chevron-down { transition: none; } }
+
+/* Weekly timetable (buildWeekCalendar): hour gutter + one column per day, blocks placed at their real time.
+   1 minute = 1.4px, so an hour is 84px; the hour lines are drawn by the day column's background. */
+.bpes-cal-scroll { overflow-x: auto; }
+.bpes-cal { display: grid; grid-template-columns: 56px repeat(var(--cal-days), minmax(120px, 1fr)); min-width: calc(56px + var(--cal-days) * 120px); border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-card); }
+.bpes-cal-head { padding: 8px 6px; font-size: 13px; font-weight: 700; text-align: center; color: var(--color-text-main); background: var(--color-bg-light); border-bottom: 1px solid var(--color-border); border-left: 1px solid var(--color-border); }
+.bpes-cal-head:first-child { border-left: 0; }
+.bpes-cal-gutter, .bpes-cal-col { position: relative; height: var(--cal-h); }
+.bpes-cal-hour { position: absolute; left: 0; right: 0; padding: 2px 6px 0 0; font-size: 12px; line-height: 1; text-align: right; color: var(--color-text-secondary); }
+.bpes-cal-col { border-left: 1px solid var(--color-border); background: repeating-linear-gradient(to bottom, transparent 0, transparent 83px, var(--color-border) 83px, var(--color-border) 84px); }
+.bpes-cal-head.is-today { background-color: var(--bs-success-bg-subtle, #d1e7dd); }
+.bpes-cal-col.is-today { background-color: rgba(25, 135, 84, .08); }
+.bpes-cal-block { position: absolute; box-sizing: border-box; overflow: hidden; padding: 2px 6px; border-left: 3px solid var(--bs-success, #198754); border-radius: 6px; font-size: 12px; line-height: 1.3; color: var(--color-text-main); word-break: break-word; }
+.bpes-cal-block.bg-warning-subtle { border-left-color: var(--bs-warning, #ffc107); }
+.bpes-cal-block strong { display: block; font-size: 13px; }
+/* Blocks under 45 min (< 63px) cannot fit three lines: subject and time share line 1, room goes under */
+.bpes-cal-block.is-short { display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 6px; }
+.bpes-cal-block.is-short > strong { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bpes-cal-block.is-short > :nth-child(3) { order: 2; white-space: nowrap; }
+.bpes-cal-block.is-short > :nth-child(2) { order: 3; flex-basis: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Admin schedules: on xl the timetable card matches the Add form card's height and scrolls inside it */
+.sch-table-card .table-scroll { border: 0; }
+@media (min-width: 1200px) {
+  .sch-table-card { height: 100%; display: flex; flex-direction: column; }
+  .sch-table-body { position: relative; flex: 1 1 0; min-height: 0; }
+  .sch-table-body .table-scroll { position: absolute; inset: 0; max-height: none; }
+}
+.bpes-settings .form-control[readonly] { background: #f1f3f5; color: #6c757d; }

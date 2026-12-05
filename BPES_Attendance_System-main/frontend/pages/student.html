@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — BPES</title>
+</head>
+<body>
+
+<div id="screen-student" class="min-vh-100 d-flex flex-column">
+
+  <!-- Desktop Top Navbar (72px)-->
+  <header class="bpes-navbar">
+    <div class="bpes-brand" onclick="showStudentTab('overview')">
+      <div class="bpes-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="bpes-brand-title" id="student-brand-title">Bagoong Pook Elementary School</div>
+    </div>
+    <!-- Center nav pills -->
+  </header>
+
+  <!-- Mobile Top Header (72px) -->
+  <div class="bpes-mobile-header">
+    <button class="bpes-hamburger-btn" onclick="openStudentMobileDrawer()" aria-label="Open menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="bpes-mobile-brand">
+      <div class="bpes-mobile-context">STUDENT / BPES PORTAL</div>
+      <div class="bpes-mobile-title" id="student-mobile-header-title">Dashboard</div>
+    </div>
+  </div>
+
+  <!-- Main Layout Area (Desktop: 2-Column Sidebar + Content) -->
+  <div class="bpes-desktop-layout flex-grow-1">
+    
+    <!-- Left Sidebar (260px) -->
+    <aside class="bpes-sidebar">
+      <div class="bpes-sidebar-header">
+        <div class="bpes-sidebar-subtitle">Student portal</div>
+        <h2 class="bpes-sidebar-title" id="student-sidebar-title">Overview</h2>
+      </div>
+
+      <nav class="bpes-sidebar-nav">
+        <div class="bpes-sidebar-item active" id="sidebar-std-overview" onclick="showStudentTab('overview')">
+          <i class="fas fa-house-user"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="bpes-sidebar-item" id="sidebar-std-schedule" onclick="showStudentTab('schedule')">
+          <i class="fas fa-calendar-week"></i>
+          <span>Schedule</span>
+        </div>
+        <div class="bpes-sidebar-item" id="sidebar-std-logs" onclick="showStudentTab('logs')">
+          <i class="fas fa-clock"></i>
+          <span>Attendance History</span>
+        </div>
+        <div class="bpes-sidebar-item" id="sidebar-std-leave" onclick="showStudentTab('leave')">
+          <i class="fas fa-envelope-open-text"></i>
+          <span>File Excuse/Leave</span>
+        </div>
+        <div class="bpes-sidebar-item" id="sidebar-std-settings" onclick="showStudentTab('settings')">
+          <i class="fas fa-gear"></i>
+          <span>Settings</span>
+        </div>
+      </nav>
+
+      <button type="button" class="bpes-profile-card mt-auto" id="student-profile-card" data-profile-card hidden onclick="openProfileSettings()"></button>
+      <div class="bpes-sidebar-item text-danger" id="sidebar-logout" onclick="logout()">
+        <i class="fas fa-arrow-right-from-bracket"></i>
+        <span>Logout</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="bpes-main-content">
+      <div id="student-alert-box"></div>
+      <div id="std-pw-banner" class="alert alert-warning d-none align-items-center justify-content-between flex-wrap gap-2" role="alert">
+        <span>Your password is still the default. Change it now.</span>
+        <button type="button" class="btn btn-sm btn-warning" onclick="showStudentTab('settings')">Open Settings</button>
+      </div>
+
+      <!-- Welcome Banner -->
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h1 class="fs-3 fw-bold text-dark mb-1" id="student-greeting">Good day, Student!</h1>
+        </div>
+        <div class="px-3 py-2 rounded-pill bg-white border d-flex align-items-center gap-2 shadow-sm text-muted small fw-medium">
+          <i class="fas fa-calendar text-success"></i>
+          <span id="student-today-date">Today, 08:30 AM</span>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- TAB 1: Student Dashboard Overview -->
+      <!-- ============================================================ -->
+      <section id="std-tab-overview">
+        <div id="std-noclass-banner"></div>
+        
+        <!-- 4 Summary Cards -->
+        <div class="bpes-stat-grid bpes-stat-grid--even mb-4">
+          <div class="bpes-stat-card">
+            <div class="bpes-stat-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div>
+              <div class="bpes-stat-label">Classes attended</div>
+              <div class="bpes-stat-value" id="std-stat-present">0</div>
+              <div class="bpes-stat-sub" id="std-stat-present-sub">0 classes held</div>
+            </div>
+          </div>
+
+          <div class="bpes-stat-card">
+            <div class="bpes-stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <div class="bpes-stat-label">On time</div>
+              <div class="bpes-stat-value" id="std-stat-ontime">0</div>
+              <div class="bpes-stat-sub" id="std-stat-ontime-sub">0% of attended classes</div>
+            </div>
+          </div>
+
+          <div class="bpes-stat-card">
+            <div class="bpes-stat-icon danger">
+              <i class="fas fa-circle-xmark"></i>
+            </div>
+            <div>
+              <div class="bpes-stat-label">Absences</div>
+              <div class="bpes-stat-value text-danger" id="std-stat-absent">0</div>
+              <div class="bpes-stat-sub" id="std-stat-absent-sub">0 excused</div>
+            </div>
+          </div>
+
+          <div class="bpes-stat-card">
+            <div class="bpes-stat-icon">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <div>
+              <div class="bpes-stat-label">Attendance rate</div>
+              <div class="bpes-stat-value" id="std-stat-rate">0%</div>
+              <div class="bpes-stat-sub" id="std-stat-rate-sub">0 of 0 classes attended</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance charts -->
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-xl-5">
+            <div class="bpes-card h-100">
+              <div class="bpes-card-header">
+                <div>
+                  <h3 class="bpes-card-title">My attendance mix</h3>
+                </div>
+              </div>
+              <div class="bpes-chart bpes-chart-sm">
+                <canvas id="std-mix-chart" role="img" aria-label="My attendance mix"></canvas>
+                <div class="bpes-chart-empty d-none">No classes held yet.</div>
+              </div>
+              <ul class="bpes-legend" id="std-mix-legend"></ul>
+            </div>
+          </div>
+          <div class="col-12 col-xl-7">
+            <div class="bpes-card h-100">
+              <div class="bpes-card-header">
+                <div>
+                  <h3 class="bpes-card-title">My last 14 days</h3>
+                </div>
+              </div>
+              <div class="bpes-chart">
+                <canvas id="std-trend-chart" role="img" aria-label="My attendance over the last 14 days"></canvas>
+                <div class="bpes-chart-empty d-none">No classes held in the last 14 days.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Column Layout: attendance-card (Student info) & history-card -->
+        <div class="row g-4">
+          
+          <!-- Left: attendance-card  -->
+          <div class="col-12 col-xl-4">
+            <div class="bpes-card mb-4" id="attendance-card">
+              <div class="bpes-card-header flex-wrap gap-2">
+                <div>
+                  <h3 class="bpes-card-title">Attendance overview</h3>
+                </div>
+                <span class="badge rounded-pill bg-light text-success border px-2 py-1">Attendance enabled</span>
+              </div>
+
+              <!-- Student info box -->
+              <div class="p-4 rounded-4 mt-2" style="background: var(--color-bg); border: 1px solid var(--color-border);">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <div class="d-flex align-items-center justify-content-center fw-bold text-white fs-4" style="width: 52px; height: 52px; border-radius: 50%; background: #14532D;" id="student-avatar-big">
+                    S
+                  </div>
+                  <div>
+                    <div class="text-muted small fw-medium">Student info</div>
+                    <h4 class="fw-bold mb-0 text-dark fs-5" id="std-card-name">Student</h4>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-column gap-3">
+                  <div class="d-flex justify-content-between border-bottom pb-2">
+                    <span class="text-muted small">Name</span>
+                    <strong class="text-dark small" id="std-detail-name">Student</strong>
+                  </div>
+                  <div class="d-flex justify-content-between border-bottom pb-2">
+                    <span class="text-muted small">Section</span>
+                    <strong class="text-dark small" id="std-card-course">—</strong>
+                  </div>
+                  <div class="d-flex justify-content-between border-bottom pb-2">
+                    <span class="text-muted small">LRN</span>
+                    <strong class="text-dark small" id="std-card-id">—</strong>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span class="text-muted small">RFID Tag</span>
+                    <code class="text-success small fw-bold" id="std-card-rfid">--</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: history-card -->
+          <div class="col-12 col-xl-8">
+            <div class="bpes-card" id="history-card">
+              <div class="bpes-card-header flex-wrap gap-2">
+                <div>
+                  <h3 class="bpes-card-title">Attendance history</h3>
+                </div>
+                <span class="badge rounded-pill bg-light text-success border px-2 py-1" id="std-history-pill">0 records</span>
+              </div>
+
+              <div class="bpes-table-wrapper table-scroll">
+                <table class="bpes-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Room</th>
+                      <th>Time</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="std-recent-tbody">
+                    <tr>
+                      <td colspan="4" class="text-center py-4 text-muted">Loading attendance events...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="d-flex justify-content-end mt-3 pt-2">
+                <button class="bpes-btn-outline bpes-btn-sm" onclick="showStudentTab('logs')">
+                  <span>View full history</span>
+                  <i class="fas fa-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- TAB 2: Attendance History -->
+      <!-- ============================================================ -->
+      <section id="std-tab-logs" class="d-none">
+        
+        <!-- 3 Summary Cards -->
+        <div class="bpes-stat-grid mb-4">
+          <div class="bpes-stat-card">
+            <div class="bpes-stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <div class="bpes-stat-label">Attendance logs</div>
+              <div class="bpes-stat-value" id="std-logs-total-count">0</div>
+              <div class="bpes-stat-sub" id="std-logs-total-sub">0 records logged</div>
+            </div>
+          </div>
+
+          <div class="bpes-stat-card">
+            <div class="bpes-stat-icon">
+              <i class="fas fa-circle-check"></i>
+            </div>
+            <div>
+              <div class="bpes-stat-label">Present</div>
+              <div class="bpes-stat-value text-success" id="std-logs-present-count">0</div>
+              <div class="bpes-stat-sub" id="std-logs-present-sub">0% attendance rate</div>
+            </div>
+          </div>
+
+          <div class="bpes-stat-card">
+            <div class="bpes-stat-icon">
+              <i class="fas fa-chalkboard-user"></i>
+            </div>
+            <div>
+              <div class="bpes-stat-label">Teachers</div>
+              <div class="bpes-stat-value" id="std-logs-teachers-count">0</div>
+              <div class="bpes-stat-sub" id="std-logs-teachers-sub">0 rooms recorded</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Controls Bar -->
+        <div class="bpes-card mb-4" id="std-history-filter-card">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div style="min-width: 200px;">
+                <label class="bpes-label mb-1">Date range</label>
+                <div class="px-3 py-2 rounded-3 border bg-light d-flex align-items-center gap-2 text-dark small fw-medium" style="height: 44px;">
+                  <i class="fas fa-calendar text-muted"></i>
+                  <span id="std-date-range-display">Latest 500 records</span>
+                </div>
+              </div>
+
+              <div style="min-width: 180px;">
+                <label class="bpes-label mb-1" for="std-filter-subject">Subject</label>
+                <select id="std-filter-subject" class="bpes-select" style="height: 44px;" onchange="renderStudentHistory()">
+                  <option value="">All subjects</option>
+                </select>
+              </div>
+
+              <div style="min-width: 150px;">
+                <label class="bpes-label mb-1" for="std-filter-status">Status</label>
+                <select id="std-filter-status" class="bpes-select" style="height: 44px;" onchange="renderStudentHistory()">
+                  <option value="">All statuses</option>
+                  <option value="present">Present</option>
+                  <option value="late">Late</option>
+                  <option value="absent">Absent</option>
+                  <option value="excused">Excused</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <button class="bpes-btn-outline bpes-btn-sm" onclick="loadStudentPortalData()">
+                <i class="fas fa-rotate me-1"></i> Refresh logs
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance History Table -->
+        <div class="bpes-card" id="history-table-card">
+          <div class="bpes-card-header flex-wrap gap-2">
+            <div>
+              <h3 class="bpes-card-title">Attendance History</h3>
+            </div>
+            <span class="badge rounded-pill bg-light text-success border px-2 py-1" id="std-all-logs-count-pill">0 records</span>
+          </div>
+
+          <div class="bpes-table-wrapper table-scroll">
+            <table class="bpes-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Subject</th>
+                  <th>Room</th>
+                  <th>Attendance Status</th>
+                  <th>Teacher</th>
+                </tr>
+              </thead>
+              <tbody id="std-all-logs-tbody">
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-muted">Loading attendance history...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- TAB 3: File Excuse or Leave -->
+      <!-- ============================================================ -->
+      <section id="std-tab-leave" class="d-none">
+        <div class="row g-4">
+          
+          <!-- Left: file-leave-card -->
+          <div class="col-12 col-xl-5">
+            <div class="bpes-card mb-4" id="file-leave-card">
+              <div class="bpes-card-header flex-wrap gap-2">
+                <div>
+                  <h3 class="bpes-card-title">File leave request</h3>
+                </div>
+                <span class="badge rounded-pill bg-light text-success border px-2 py-1">Ready to submit</span>
+              </div>
+
+              <div id="std-leave-form-alert"></div>
+
+              <form id="std-leave-form" onsubmit="submitStudentLeave(event)">
+                <div class="row g-2">
+                  <div class="col-12 col-sm-6">
+                    <div class="bpes-form-group">
+                      <label class="bpes-label" for="leave-form-lrn">LRN</label>
+                      <input type="text" id="leave-form-lrn" class="bpes-input" placeholder="LRN" readonly>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="bpes-form-group">
+                      <label class="bpes-label" for="leave-form-name">Full name</label>
+                      <input type="text" id="leave-form-name" class="bpes-input" placeholder="Full name" readonly>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bpes-form-group">
+                  <label class="bpes-label">Absence</label>
+                  <div class="d-flex gap-4">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="std-leave-length" id="std-leave-whole" value="whole" checked onchange="toggleLeaveHalf()">
+                      <label class="form-check-label" for="std-leave-whole">Whole day</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="std-leave-length" id="std-leave-half" value="half" onchange="toggleLeaveHalf()">
+                      <label class="form-check-label" for="std-leave-half">Half day</label>
+                    </div>
+                  </div>
+                  <div id="std-leave-half-wrap" class="d-none mt-2">
+                    <select id="std-leave-half-part" class="bpes-select" aria-label="Which half of the day">
+                      <option value="am">Morning</option>
+                      <option value="pm">Afternoon</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="bpes-form-group">
+                  <label for="std-leave-date" class="bpes-label">When / Absence date(s)</label>
+                  <input type="date" id="std-leave-date" class="bpes-input" required aria-describedby="std-leave-date-help">
+                  <div id="std-leave-date-help" class="form-text" style="font-size:13px">Today or a later date. Once a request is approved or declined, the decision is final.</div>
+                </div>
+
+                <div class="bpes-form-group">
+                  <label for="std-leave-reason" class="bpes-label">Reason</label>
+                  <textarea id="std-leave-reason" class="bpes-input" style="height: 88px; padding: 10px 14px;" placeholder="Attending a family medical appointment and will submit makeup work by the next class." required></textarea>
+                </div>
+
+                <div class="bpes-form-group">
+                  <label for="std-leave-files" class="bpes-label">Attachments (optional)</label>
+                  <input type="file" id="std-leave-files" class="form-control" style="min-height:44px" multiple
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    aria-describedby="std-leave-files-help std-leave-files-error" onchange="addLeaveFiles(this)">
+                  <div id="std-leave-files-help" class="form-text" style="font-size:13px">e.g. a medical certificate. Up to 3 files, JPG, PNG, WebP or PDF, 5 MB each.</div>
+                  <div id="std-leave-files-error" class="text-danger" style="font-size:13px" aria-live="polite"></div>
+                  <ul id="std-leave-file-list" class="list-unstyled mb-0 mt-2"></ul>
+                </div>
+
+                <div class="bpes-form-group">
+                  <label for="std-leave-requester" class="bpes-label">Requested by</label>
+                  <select id="std-leave-requester" class="bpes-select">
+                    <option value="Parent / Guardian">Parent / Guardian</option>
+                    <option value="Student">Student</option>
+                  </select>
+                </div>
+
+                <button type="submit" id="std-leave-btn" class="bpes-btn-primary w-100 py-3 mt-2">
+                  <span>Submit request</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: request-history-card -->
+          <div class="col-12 col-xl-7">
+            <div class="bpes-card" id="request-history-card">
+              <div class="bpes-card-header flex-wrap gap-2">
+                <div>
+                  <h3 class="bpes-card-title">Request history</h3>
+                </div>
+                <span class="badge rounded-pill bg-light text-success border px-2 py-1" id="std-leave-count-pill">0 requests</span>
+              </div>
+
+              <div class="bpes-table-wrapper table-scroll">
+                <table class="bpes-table">
+                  <thead>
+                    <tr>
+                      <th>Request ID</th>
+                      <th>Date</th>
+                      <th>Leave</th>
+                      <th>Reason</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="std-leave-history-tbody">
+                    <tr>
+                      <td colspan="5" class="text-center py-4 text-muted">Loading leave requests...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="std-tab-schedule" class="d-none">
+        <div class="bpes-card mb-4" id="std-week-card">
+          <div class="bpes-card-header flex-wrap gap-2">
+            <div>
+              <h3 class="bpes-card-title">My week</h3>
+            </div>
+            <span class="badge rounded-pill bg-light text-success border px-2 py-1" id="std-week-pill">0 periods</span>
+          </div>
+          <div class="p-3" id="std-week-grid"><div class="text-center py-4 text-muted">Loading timetable...</div></div>
+        </div>
+      </section>
+
+      <section id="std-tab-settings" class="d-none"></section>
+    </main>
+  </div>
+
+</div>
+
+</body>
+</html>
